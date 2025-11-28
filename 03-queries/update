@@ -1,0 +1,23 @@
+UPDATE Personagem
+SET Nivel = Nivel + 1, Experiencia = Experiencia + 2000
+WHERE Nome = 'Anya, a Curandeira';
+
+
+UPDATE Item
+SET Raridade = 'Incomum', AtributoBonus = 'Dano +7'
+WHERE ID_Item = 501;
+
+
+UPDATE Personagem_Missao
+SET Status = 'Concluída'
+WHERE ID_Personagem = 101 AND ID_Missao = 701;
+
+
+DELETE FROM Monstro
+WHERE Nome = 'Goblin Menor' AND Nivel < 3;
+
+DELETE FROM Inventario_Item
+WHERE ID_Item IN (SELECT ID_Item FROM Item WHERE Raridade = 'Comum')
+
+DELETE FROM Jogador
+WHERE Nome = 'Bob';

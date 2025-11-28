@@ -1,0 +1,71 @@
+
+
+INSERT INTO Jogador (ID_Jogador, Nome, Email, DataCadastro) VALUES
+(1, 'Alice', 'alice@game.com', '2025-11-01'),
+(2, 'Bob', 'bob@game.com', '2025-11-05'),
+(3, 'Carla', 'carla@game.com', '2025-11-10');
+
+
+INSERT INTO Regiao (ID_Regiao, Nome, TipoAmbiente, Descricao) VALUES
+(301, 'Floresta Sombria', 'Exterior', 'Região de treino inicial.'),
+(302, 'Montanhas Gélidas', 'Exterior', 'Região de alto nível com temperaturas extremas.');
+
+
+INSERT INTO Item (ID_Item, Nome, Tipo, Raridade, AtributoBonus) VALUES
+(501, 'Espada Curta', 'Arma', 'Comum', 'Dano +5'),
+(502, 'Poção de Vida', 'Consumível', 'Rara', 'Cura 100 HP'),
+(503, 'Amuleto de Gelo', 'Acessório', 'Épico', 'Resistência Gelo +20');
+
+
+INSERT INTO Recompensa (ID_Recompensa, Tipo, Quantidade) VALUES
+(601, 'Ouro', 100),
+(602, 'Experiência', 250),
+(603, 'Item', 502),      
+(604, 'Gema Rara', 1),
+(605, 'Item', 503);      
+
+
+INSERT INTO Missao (ID_Missao, Nome, NivelMinimo, Descricao) VALUES
+(701, 'Caça aos Goblins', 3, 'Derrote 5 goblins na floresta.'),
+(702, 'O Desafio do Yeti', 18, 'Derrote o Yeti Antigo nas montanhas gélidas.');
+
+
+INSERT INTO Personagem (ID_Personagem, Nome, Nivel, Classe, Vida, Mana, Experiencia, ID_Jogador) VALUES
+(101, 'Kael, o Destemido', 10, 'Guerreiro', 250, 50, 5000, 1),
+(102, 'Lyra, a Sombria', 8, 'Ladino', 120, 100, 3200, 2),    
+(103, 'Anya, a Curandeira', 15, 'Clérigo', 180, 150, 9500, 3); 
+
+
+INSERT INTO Inventario (ID_Inventario, CapacidadeTotal, ID_Personagem) VALUES
+(201, 50, 101), 
+(202, 40, 102), 
+(203, 60, 103); 
+
+
+INSERT INTO Monstro (ID_Monstro, Nome, Vida, Dano, Nivel, ID_Regiao) VALUES
+(401, 'Goblin Menor', 50, 10, 2, 301),
+(402, 'Lobo Gigante', 80, 15, 4, 301),
+(403, 'Yeti Antigo', 500, 50, 20, 302);
+
+
+
+INSERT INTO Inventario_Item (ID_Inventario, ID_Item, Quantidade) VALUES
+(201, 502, 5),
+(203, 503, 1);
+
+
+INSERT INTO Missao_Recompensa (ID_Missao, ID_Recompensa) VALUES
+(701, 601),
+(701, 602),
+(702, 604), 
+(702, 605); 
+
+
+INSERT INTO Missao_Monstro (ID_Missao, ID_Monstro) VALUES
+(701, 401), 
+(702, 403); 
+
+
+INSERT INTO Personagem_Missao (ID_Personagem, ID_Missao, Status) VALUES
+(101, 701, 'Em Andamento'), 
+(103, 702, 'Pendente');   

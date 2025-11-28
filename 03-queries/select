@@ -1,0 +1,50 @@
+SELECT 
+    P.Nome AS Personagem,
+    P.Nivel,
+    P.Classe,
+    J.Nome AS Jogador
+FROM Personagem P
+INNER JOIN Jogador J ON P.ID_Jogador = J.ID_Jogador
+ORDER BY P.Nivel DESC;
+
+SELECT 
+    IT.Nome AS Nome_Item,
+    II.Quantidade,
+    IT.Raridade
+FROM Inventario_Item II
+INNER JOIN Inventario I ON II.ID_Inventario = I.ID_Inventario
+INNER JOIN Personagem P ON I.ID_Personagem = P.ID_Personagem
+INNER JOIN Item IT ON II.ID_Item = IT.ID_Item
+WHERE P.Nome = 'Kael, o Destemido';
+
+SELECT
+    M.Nome AS Nome_Missao,
+    M.NivelMinimo,
+    MO.Nome AS Monstro_Chefe,
+    MO.Nivel AS Nivel_Monstro
+FROM Missao M
+INNER JOIN Missao_Monstro MM ON M.ID_Missao = MM.ID_Missao
+INNER JOIN Monstro MO ON MM.ID_Monstro = MO.ID_Monstro
+WHERE MO.Nivel > 10;
+
+SELECT 
+    Classe,
+    SUM(Experiencia) AS Total_Experiencia_Classe,
+    COUNT(*) AS Total_Personagens
+FROM Personagem
+GROUP BY Classe
+ORDER BY Total_Experiencia_Classe DESC;
+
+SELECT
+    M.Nome AS Nome_Missao,
+    R.Tipo AS Tipo_Recompensa,
+    R.Quantidade,
+    CASE
+        WHEN R.Tipo = 'Item' THEN I.Nome
+        ELSE 'N/A'
+    END AS Item_Recompensado
+FROM Missao_Recompensa MR
+INNER JOIN Missao M ON MR.ID_Missao = M.ID_Missao
+INNER JOIN Recompensa R ON MR.ID_Recompensa = R.ID_Recompensa
+LEFT JOIN Item I ON R.Quantidade = I.ID_Item -- LIGAÇÃO CONDICIONAL: se for um Item, usa o ID na coluna Quantidade.
+WHERE M.ID_Missao = 702;

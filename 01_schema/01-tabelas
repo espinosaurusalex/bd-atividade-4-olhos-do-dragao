@@ -1,0 +1,73 @@
+
+CREATE TABLE Jogador (
+    ID_Jogador INT PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE,
+    DataCadastro DATE
+);
+
+CREATE TABLE Regiao (
+    ID_Regiao INT PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    TipoAmbiente VARCHAR(50),
+    Descricao TEXT
+);
+
+CREATE TABLE Item (
+    ID_Item INT PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    Tipo VARCHAR(50),
+    Raridade VARCHAR(50),
+    AtributoBonus VARCHAR(100)
+);
+
+CREATE TABLE Missao (
+    ID_Missao INT PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    NivelMinimo INT,
+    Descricao TEXT
+);
+
+CREATE TABLE Recompensa (
+    ID_Recompensa INT PRIMARY KEY,
+    Tipo VARCHAR(50) NOT NULL, 
+    Quantidade INT NOT NULL
+);
+
+
+
+CREATE TABLE Personagem (
+    ID_Personagem INT PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    Nivel INT NOT NULL DEFAULT 1,
+    Classe VARCHAR(50),
+    Vida INT,
+    Mana INT,
+    Experiencia INT DEFAULT 0,
+    
+    ID_Jogador INT NOT NULL,
+    FOREIGN KEY (ID_Jogador) REFERENCES Jogador(ID_Jogador)
+        ON DELETE CASCADE 
+);
+
+CREATE TABLE Inventario (
+    ID_Inventario INT PRIMARY KEY,
+    CapacidadeTotal INT NOT NULL,
+    
+
+    ID_Personagem INT UNIQUE NOT NULL,
+    FOREIGN KEY (ID_Personagem) REFERENCES Personagem(ID_Personagem)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE Monstro (
+    ID_Monstro INT PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    Vida INT,
+    Dano INT,
+    Nivel INT,
+    
+ 
+    ID_Regiao INT,
+    FOREIGN KEY (ID_Regiao) REFERENCES Regiao(ID_Regiao)
+);
